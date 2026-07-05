@@ -104,11 +104,15 @@ We build the stack bottom-up in exactly that order. Each week ≈ 1 hr concepts 
 
 Chosen to complement the plan (theory + hands-on, production/deployment focus). Together they cover the whole stack; none overlaps wastefully.
 
-### 1. NVIDIA DLI — LLM inference & deployment → *the theory / first-principles layer*
-Best for **Weeks 1–2**. Strongest on the *systems* side — memory-bound serving, KV cache, throughput-vs-latency.
-- Paid & cheap: *"Sizing LLM Inference Systems"*, *"Deploying a Model for Inference at Production Scale"* (~$30, ~4 hrs, includes cloud GPU)
-- Free: *"Introduction to NVIDIA NIM Microservices"* (2 hrs)
-- Links: <https://www.nvidia.com/en-us/training/self-paced-courses/> · <https://www.nvidia.com/en-us/learn/learning-path/generative-ai-llm/> · <https://courses.nvidia.com/courses/course-v1:DLI+S-FX-03+V1/>
+### 1. Serving internals (inference / first-principles layer) → *free, Australia-available*
+Best for **Weeks 1–2**. This is the *systems* layer — memory-bound serving, KV cache, throughput-vs-latency, batching.
+
+> **Note (Australia):** NVIDIA's **paid** self-paced DLI courses can't be *purchased* from Australia (billing/region restriction — free courses are enrollable worldwide). So the paid NVIDIA options are swapped below for free, un-restricted material that covers the same ground.
+
+- **NVIDIA DLI — free courses only:** *"Introduction to NVIDIA NIM Microservices"* (~2 hrs, free, worldwide) — filter the [DLI catalog](https://www.nvidia.com/en-us/training/self-paced-courses/) for free courses
+- **vLLM docs + the PagedAttention paper** (free) — the actual production-standard serving stack: <https://docs.vllm.ai/>
+- **Hugging Face free LLM course** (free, worldwide) — solid on inference & deployment: <https://huggingface.co/learn>
+- **Your own Week 1–2 labs** (Ollama benchmarking + `llama-server` load testing) teach TTFT/throughput/batching directly on your Mac — arguably the best way to internalize these.
 
 ### 2. DeepLearning.AI — *LLMOps* + *Automated Testing for LLMOps* → *free, focused hands-on*
 Best for **Week 3** (evals, testing, pipelines). Short (~1–2 hrs each), notebook-based, practitioner-taught. Free during platform beta.
@@ -121,10 +125,10 @@ Best for the **full arc + capstone**. 6 courses, 20+ hands-on projects deploying
 ### Course → week mapping
 | Week | Theme | Course to lean on |
 |---|---|---|
-| 1–2 | Inference & serving internals | NVIDIA DLI |
+| 1–2 | Inference & serving internals | Free: NVIDIA NIM course + vLLM/HF docs + your own labs |
 | 3 | Evals, testing, observability | DeepLearning.AI (free) |
 | 4 | Deploy, monitor, cloud lifecycle | Duke (Coursera, cherry-picked) |
 
 **On Google Gen AI courses:** left off the top 3 on purpose — Google Cloud Skills Boost's Gen AI path is free and good for *concepts*, but intro-level and GCP-product-flavored, lighter on vendor-neutral production-ops depth. Worth a free skim, not a top-3 slot.
 
-**Tight-on-time sequencing:** start with the **free** DeepLearning.AI courses → add **NVIDIA DLI** for serving theory → only pay for **Duke** if you want the structured cloud-deployment capstone.
+**Tight-on-time sequencing:** start with the **free** DeepLearning.AI courses → cover serving theory with **free vLLM/HF material + your own labs** (NVIDIA's paid courses aren't purchasable from Australia) → only pay for **Duke** if you want the structured cloud-deployment capstone.
